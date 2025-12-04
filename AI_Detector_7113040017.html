@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>HW5 — Advanced Topic 任務範本</title>
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-slate-50 text-slate-900 antialiased">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10"
+            id="top"
+        >
+            <!-- Header -->
+            <header
+                class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-8 shadow-xl"
+            >
+                <div
+                    class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+                >
+                    <div class="space-y-2">
+                        <p
+                            class="text-xs font-semibold tracking-[0.2em] text-amber-300 uppercase"
+                        >
+                            HW5 — Advanced Topic_7113040017陳宏昱
+                        </p>
+                        <h1
+                            class="text-3xl md:text-4xl font-extrabold leading-tight"
+                        >
+                            AI Detector · n8n Workflow · PPT ReStyle
+                        </h1>
+                        <p class="text-sm text-slate-200 max-w-2xl">
+                            簡化版需求 +
+                            原始參考連結一次收齊，方便直接填入自己的 GitHub /
+                            Streamlit / 對話紀錄。
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                        <span
+                            class="px-3 py-1 rounded-full bg-white/15 border border-white/20"
+                            >簡化版</span
+                        >
+                        <span
+                            class="px-3 py-1 rounded-full bg-white/15 border border-white/20"
+                            >原始連結</span
+                        >
+                        <span
+                            class="px-3 py-1 rounded-full bg-white/15 border border-white/20"
+                            >Streamlit x GitHub</span
+                        >
+                    </div>
+                </div>
+                <div class="mt-6 grid gap-3 md:grid-cols-3 text-sm">
+                    <div
+                        class="rounded-2xl bg-white/5 border border-white/10 p-4"
+                    >
+                        <p class="font-semibold">GitHub Repository</p>
+                        <p class="text-slate-200">
+                            程式碼、workflow、PPT 全部集中。
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-2xl bg-white/5 border border-white/10 p-4"
+                    >
+                        <p class="font-semibold">Streamlit Demo</p>
+                        <p class="text-slate-200">
+                            Q1 / Q2 / Q3 各自一個可運作連結。
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-2xl bg-white/5 border border-white/10 p-4"
+                    >
+                        <p class="font-semibold">ChatGPT / Agent 對話</p>
+                        <p class="text-slate-200">
+                            輸出成 PDF 或 Markdown，作為開發紀錄。
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Quick Nav -->
+            <section
+                class="rounded-3xl bg-white shadow-sm border border-slate-100 p-6 space-y-4"
+            >
+                <div class="flex items-center justify-between gap-4">
+                    <h2 class="text-xl font-bold">快速導覽</h2>
+                    <p class="text-xs text-slate-500">點擊卡片可跳到指定區塊</p>
+                </div>
+                <div class="grid md:grid-cols-4 gap-3 text-sm">
+                    <a
+                        href="#common"
+                        class="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 hover:border-slate-400 transition"
+                    >
+                        <span>共同要求</span>
+                        <span class="text-slate-400">→</span>
+                    </a>
+                    <a
+                        href="#q1"
+                        class="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 hover:border-slate-400 transition"
+                    >
+                        <span>Q1 · AI Detector</span>
+                        <span class="text-slate-400">→</span>
+                    </a>
+                    <a
+                        href="#q2"
+                        class="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 hover:border-slate-400 transition"
+                    >
+                        <span>Q2 · n8n Workflow</span>
+                        <span class="text-slate-400">→</span>
+                    </a>
+                    <a
+                        href="#q3"
+                        class="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 hover:border-slate-400 transition"
+                    >
+                        <span>Q3 · PPT ReStyle</span>
+                        <span class="text-slate-400">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Common Requirements -->
+            <section
+                id="common"
+                class="rounded-3xl bg-white shadow-sm border border-slate-100 p-6 space-y-6"
+            >
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold text-red-600">
+                            共同要求 · 所有題目皆適用
+                        </p>
+                        <h2 class="text-2xl font-bold">必做清單</h2>
+                    </div>
+                    <span
+                        class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full border border-slate-200"
+                        >先完成這一區再開始各題</span
+                    >
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 text-sm md:text-base">
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">紀錄 / 文件</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>
+                                    ChatGPT / AI Agent 對話紀錄 → 匯出 PDF 或
+                                    Markdown。
+                                </li>
+                                <li>
+                                    PDF
+                                    報告：說明各題流程、截圖、遇到的問題與解法。
+                                </li>
+                                <li>
+                                    資料夾範例：<code class="bg-slate-100 px-1"
+                                        >reports/HW5_log.pdf</code
+                                    >、<code class="bg-slate-100 px-1"
+                                        >logs/agent.md</code
+                                    >。
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">GitHub + Streamlit</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>
+                                    GitHub Repo：包含程式碼 / workflow.json /
+                                    PPT 檔案。
+                                </li>
+                                <li>
+                                    Streamlit Demo：Q1、Q2、Q3
+                                    各自的網址需可正常運作。
+                                </li>
+                                <li>
+                                    建議在 README 中集中放上三個 Demo 連結。
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">建議提交順序</p>
+                            <ol
+                                class="list-decimal list-inside space-y-1 text-slate-700"
+                            >
+                                <li>完成 Q1 / Q2 / Q3 的程式與測試。</li>
+                                <li>上傳 GitHub；填好 README 與 Demo 連結。</li>
+                                <li>
+                                    整理對話紀錄 → PDF /
+                                    Markdown；補充截圖與影片。
+                                </li>
+                            </ol>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-slate-800"
+                        >
+                            <p class="font-semibold mb-2">提醒</p>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>每題都有 Streamlit Demo，不只是 Q1。</li>
+                                <li>
+                                    workflow.json
+                                    請放在專案中，並標註必要的環境變數。
+                                </li>
+                                <li>提交前檢查連結是否公開且可執行。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q1: AI Detector -->
+            <section
+                id="q1"
+                class="rounded-3xl bg-white shadow-sm border border-slate-100 p-6 space-y-5"
+            >
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold text-red-600">
+                            Q1 · AI / Human 文章偵測器
+                        </p>
+                        <h3 class="text-2xl font-bold">
+                            AI vs Human Detector（Streamlit）
+                        </h3>
+                        <p class="text-sm text-slate-700 mt-1">
+                            使用者輸入文本 → 立即回傳 AI% / Human%
+                            判斷，可加上可視化統計。
+                        </p>
+                    </div>
+                    <span
+                        class="text-xs bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-200"
+                        >Streamlit</span
+                    >
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 text-sm md:text-base">
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">最低需求</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>輸入任意文本，立即顯示 AI% / Human%。</li>
+                                <li>
+                                    可用 sklearn、transformers 或自建特徵法。
+                                </li>
+                                <li>
+                                    可選視覺化：Perplexity / Burstiness / token
+                                    熱力圖。
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">建議堆疊</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>
+                                    Hugging Face
+                                    <code class="bg-slate-100 px-1"
+                                        >roberta-base-openai-detector</code
+                                    >
+                                    pipeline。
+                                </li>
+                                <li>
+                                    或使用 sklearn +
+                                    自建特徵（PP、句長變異、Zipf-tail）。
+                                </li>
+                                <li>
+                                    理論參考：本檔案原始教學（test.html）中的 PP
+                                    / Burstiness 章節。
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-slate-900"
+                        >
+                            <p class="font-semibold mb-2">提交清單</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-800"
+                            >
+                                <li>
+                                    Streamlit Demo：<a
+                                        class="text-emerald-700 underline"
+                                        href="#"
+                                        >在此放上網址</a
+                                    >
+                                </li>
+                                <li>
+                                    GitHub 程式：<code class="bg-white px-1"
+                                        >app.py</code
+                                    >、<code class="bg-white px-1"
+                                        >requirements.txt</code
+                                    >
+                                </li>
+                                <li>
+                                    對話紀錄截圖：模型選擇、失敗案例與調參過程。
+                                </li>
+                                <li>
+                                    （可選）可視化圖表：Perplexity/Burstiness
+                                    折線或長條圖。
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-slate-900 text-slate-100 p-4"
+                        >
+                            <p class="font-semibold mb-2">參考連結</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-sm text-slate-100"
+                            >
+                                <li>
+                                    <a
+                                        class="underline"
+                                        href="https://justdone.com/ai-detector/"
+                                        target="_blank"
+                                        >Justdone · AI Detector 介面參考</a
+                                    >
+                                </li>
+                                <li>
+                                    <a class="underline" href="#top"
+                                        >test.html 教學（本檔）</a
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q2: n8n Workflow -->
+            <section
+                id="q2"
+                class="rounded-3xl bg-white shadow-sm border border-slate-100 p-6 space-y-5"
+            >
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold text-red-600">
+                            Q2 · n8n 自動化流程
+                        </p>
+                        <h3 class="text-2xl font-bold">
+                            打造你的 n8n AI Workflow
+                        </h3>
+                        <p class="text-sm text-slate-700 mt-1">
+                            可做摘要、翻譯、AI 回覆、筆記整理或 Webhook
+                            自動化，需能實際跑通。
+                        </p>
+                    </div>
+                    <span
+                        class="text-xs bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200"
+                        >n8n + Streamlit</span
+                    >
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 text-sm md:text-base">
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">最低需求</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>
+                                    至少一條可運作的 workflow（摘要 / 翻譯 /
+                                    回覆 / 筆記 / Webhook）。
+                                </li>
+                                <li>
+                                    輸出
+                                    <code class="bg-slate-100 px-1"
+                                        >workflow.json</code
+                                    >
+                                    並置於 GitHub。
+                                </li>
+                                <li>
+                                    提供截圖或影片 Demo；Streamlit
+                                    可作為前端觸發或展示結果。
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">設計提示</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>
+                                    節點命名清楚，標註需要的 API Key / Webhook
+                                    URL。
+                                </li>
+                                <li>
+                                    可加入錯誤處理（例如重試或 fallback 消息）。
+                                </li>
+                                <li>
+                                    Streamlit
+                                    介面：輸入區、執行按鈕、回傳結果與紀錄表格。
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-blue-50 border border-blue-200 p-4 text-slate-900"
+                        >
+                            <p class="font-semibold mb-2">提交清單</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-800"
+                            >
+                                <li>
+                                    workflow.json：<code class="bg-white px-1"
+                                        >/workflow.json</code
+                                    >
+                                    放 Repo。
+                                </li>
+                                <li>
+                                    Streamlit Demo：<a
+                                        class="text-blue-700 underline"
+                                        href="#"
+                                        >在此放上網址</a
+                                    >
+                                </li>
+                                <li>截圖 / 影片連結：顯示節點與執行結果。</li>
+                                <li>
+                                    README 註記：如何啟用
+                                    n8n、需設定的環境變數。
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-slate-900 text-slate-100 p-4"
+                        >
+                            <p class="font-semibold mb-2">參考連結</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-sm text-slate-100"
+                            >
+                                <li>
+                                    <a
+                                        class="underline"
+                                        href="https://github.com/soluckysummer/n8n_workflows"
+                                        target="_blank"
+                                        >小林 AI workflow（GitHub）</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        class="underline"
+                                        href="https://www.youtube.com/watch?v=aXocGiEx-qc"
+                                        target="_blank"
+                                        >小林 AI 影片示範</a
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q3: PPT Redesign -->
+            <section
+                id="q3"
+                class="rounded-3xl bg-white shadow-sm border border-slate-100 p-6 space-y-5"
+            >
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold text-red-600">
+                            Q3 · PPT 換版型
+                        </p>
+                        <h3 class="text-2xl font-bold">
+                            AI 重新設計 PowerPoint
+                        </h3>
+                        <p class="text-sm text-slate-700 mt-1">
+                            任意挑選一份 PPT，輸出至少兩種不同風格的新版本。
+                        </p>
+                    </div>
+                    <span
+                        class="text-xs bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200"
+                        >設計 / 自動化</span
+                    >
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 text-sm md:text-base">
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">最低需求</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>至少兩種風格的重新設計版 PPT。</li>
+                                <li>
+                                    可使用 ChatGPT + DALL·E、PowerPoint
+                                    Designer、python-pptx、或 n8n + Google
+                                    Slides API。
+                                </li>
+                                <li>
+                                    附上 ChatGPT 對話過程片段（截圖或文字）。
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-slate-50 border border-slate-200 p-4"
+                        >
+                            <p class="font-semibold mb-2">實作建議</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-700"
+                            >
+                                <li>
+                                    先定義兩個主題：例如「極簡科技」與「活潑配色」。
+                                </li>
+                                <li>
+                                    若用
+                                    python-pptx：準備樣板母片、版面配置函式。
+                                </li>
+                                <li>
+                                    若用 DALL·E：輸出封面插圖，嵌入至幻燈片。
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div
+                            class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-slate-900"
+                        >
+                            <p class="font-semibold mb-2">提交清單</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-slate-800"
+                            >
+                                <li>
+                                    PPT 成品：<code class="bg-white px-1"
+                                        >ppt_outputs/style-tech.pptx</code
+                                    >、<code class="bg-white px-1"
+                                        >ppt_outputs/style-vibrant.pptx
+                                    </code>
+                                </li>
+                                <li>
+                                    Streamlit Demo：<a
+                                        class="text-indigo-700 underline"
+                                        href="#"
+                                        >在此放上網址</a
+                                    >
+                                </li>
+                                <li>
+                                    對話截圖或文字：展示 AI 設計指令與回應。
+                                </li>
+                                <li>（可選）示範影片或 GIF：版型前後對比。</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="rounded-2xl bg-slate-900 text-slate-100 p-4"
+                        >
+                            <p class="font-semibold mb-2">參考連結</p>
+                            <ul
+                                class="list-disc list-inside space-y-1 text-sm text-slate-100"
+                            >
+                                <li>
+                                    <a
+                                        class="underline"
+                                        href="https://support.microsoft.com/en-us/office/designer-in-powerpoint-3b88d7c5-ecf6-4ec2-a95d-8b46f41d8f47"
+                                        target="_blank"
+                                        >PowerPoint Designer 官方介紹</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        class="underline"
+                                        href="https://python-pptx.readthedocs.io/en/latest/"
+                                        target="_blank"
+                                        >python-pptx 文件</a
+                                    >
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deliverables Checklist -->
+            <section
+                id="deliverables"
+                class="rounded-3xl bg-slate-900 text-slate-50 p-6 space-y-6 shadow-xl"
+            >
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold text-amber-300">
+                            📦 最終交付物
+                        </p>
+                        <h2 class="text-2xl font-bold">提交檢查表</h2>
+                    </div>
+                    <span
+                        class="text-xs bg-white/10 border border-white/20 px-3 py-1 rounded-full"
+                        >全部打勾後再繳交</span
+                    >
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                    <div
+                        class="rounded-2xl bg-white/5 border border-white/10 p-4"
+                    >
+                        <p class="font-semibold">PDF / 紀錄</p>
+                        <ul
+                            class="list-disc list-inside space-y-1 text-slate-100"
+                        >
+                            <li>各題流程說明 + 截圖。</li>
+                            <li>
+                                ChatGPT / Agent 對話紀錄（PDF 或 Markdown）。
+                            </li>
+                        </ul>
+                    </div>
+                    <div
+                        class="rounded-2xl bg-white/5 border border-white/10 p-4"
+                    >
+                        <p class="font-semibold">GitHub Repo</p>
+                        <ul
+                            class="list-disc list-inside space-y-1 text-slate-100"
+                        >
+                            <li>
+                                程式碼、<code class="bg-white/20 px-1"
+                                    >workflow.json</code
+                                >、PPT 檔案。
+                            </li>
+                            <li>README 集中列出三個 Streamlit Demo。</li>
+                        </ul>
+                    </div>
+                    <div
+                        class="rounded-2xl bg-white/5 border border-white/10 p-4"
+                    >
+                        <p class="font-semibold">Streamlit Demo</p>
+                        <ul
+                            class="list-disc list-inside space-y-1 text-slate-100"
+                        >
+                            <li>Q1：AI Detector。</li>
+                            <li>Q2：n8n Workflow 觸發 / 顯示。</li>
+                            <li>Q3：PPT ReStyle 作品展示。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div
+                    class="rounded-2xl bg-white/10 border border-white/15 p-4 text-sm text-slate-100"
+                >
+                    <p class="font-semibold mb-2">小提醒</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>
+                            測試連結：所有 Streamlit 頁面需公開、可執行，並在
+                            README 標註。
+                        </li>
+                        <li>檔案命名：保持英文檔名，便於跨平台閱讀。</li>
+                        <li>
+                            版本控管：避免 push 大型檔案，必要時使用 Git LFS
+                            或雲端連結。
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="pb-4 text-xs text-slate-500 text-center">
+                本頁為 HW5 — Advanced Topic
+                範本，可直接複製調整內容並填上自己的連結與成果。
+            </footer>
+        </div>
+    </body>
+</html>

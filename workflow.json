@@ -1,0 +1,167 @@
+{
+  "name": "HW5 n8n AI Workflow (Webhook -> OpenAI -> Respond)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hw5-ai-flow",
+        "responseMode": "onReceived",
+        "options": {
+          "responseContentType": "application/json"
+        }
+      },
+      "id": "Webhook In",
+      "name": "Webhook In",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "action",
+              "value": "={{$json.action || 'summary'}}"
+            },
+            {
+              "name": "text",
+              "value": "={{$json.text}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "Set Action",
+      "name": "Set Action",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "model": "gpt-3.5-turbo",
+        "messages": [
+          {
+            "text": "You are a concise assistant. Action={{$json.action}}. If action is 'summary', reply with 3 bullet points. If 'zh', translate to Traditional Chinese. If 'en', translate to English.",
+            "role": "system"
+          },
+          {
+            "text": "={{$json.text}}",
+            "role": "user"
+          }
+        ],
+        "options": {
+          "temperature": 0.4
+        }
+      },
+      "id": "OpenAI Chat",
+      "name": "OpenAI Chat",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [760, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "__REPLACE_WITH_YOUR_OPENAI_CREDENTIAL_ID__",
+          "name": "OpenAI API"
+        }
+      },
+      "notesInFlow": true,
+      "notes": "在 Credentials 設定 OpenAI API Key，或改用本地模型節點。"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "action",
+              "value": "={{$json.action}}"
+            },
+            {
+              "name": "result",
+              "value": "={{$json.choices[0].message}}"
+            }
+          ]
+        },
+        "options": {
+          "keepOnlySet": true
+        }
+      },
+      "id": "Set Response",
+      "name": "Set Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [1020, 300]
+    },
+    {
+      "parameters": {
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {
+          "responseContentType": "application/json"
+        }
+      },
+      "id": "HTTP Response",
+      "name": "HTTP Response",
+      "type": "n8n-nodes-base.httpResponse",
+      "typeVersion": 1,
+      "position": [1240, 300]
+    }
+  ],
+  "connections": {
+    "Webhook In": {
+      "main": [
+        [
+          {
+            "node": "Set Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Action": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat": {
+      "main": [
+        [
+          {
+            "node": "Set Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Response": {
+      "main": [
+        [
+          {
+            "node": "HTTP Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionTimeout": 900
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "hw5"
+    }
+  ]
+}
